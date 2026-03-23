@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>myapp</title>
+    <link rel="stylesheet" href="/css/pagination.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="conatiner">
+        
+
+        <h1>Student Information Grid</h1>
+        <form action="/viewApplicants" method="get">
+            <input type="text" name="search" id="search">
+            <input type="submit">
+        </form>
+    <!-- Grid container -->
+    <div class="grid-container">
+        <!-- Header Row -->
+        <div class="grid-item header">ID<a href="/viewApplicants?sort=user_id"><i class="fa-solid fa-angle-up" style="color: rgb(0, 0, 0);"></i></a><a href="/viewApplicants?sort=user_id&order=desc"><i class="fa-solid fa-angle-down" style="color: rgb(0, 0, 0);"></i></a></div>
+        <div class="grid-item header">Name<a href="/viewApplicants?sort=fname"><i class="fa-solid fa-angle-up" style="color: rgb(0, 0, 0);"></i></a><a href="/viewApplicants?sort=fname&order=desc"><i class="fa-solid fa-angle-down" style="color: rgb(0, 0, 0);"></i></a></div>
+        <div class="grid-item header">Gender<a href="/viewApplicants?sort=gender"><i class="fa-solid fa-angle-up" style="color: rgb(0, 0, 0);"></i></a><a href="/viewApplicants?sort=gender&order=desc"><i class="fa-solid fa-angle-down" style="color: rgb(0, 0, 0);"></i></a></div>
+        <div class="grid-item header">Email<a href="/viewApplicants?sort=email"><i class="fa-solid fa-angle-up" style="color: rgb(0, 0, 0);"></i></a><a href="/viewApplicants?sort=email&order=desc"><i class="fa-solid fa-angle-down" style="color: rgb(0, 0, 0);"></i></a></div>
+        <div class="grid-item header"></div>
+        <div class="grid-item header"></div>
+        <div class="grid-item header"></div>
+
+
+
+        <!-- Student Rows -->
+
+        <% results.forEach(student => { %>
+            <div class="grid-item" id="s_id"><%= student.user_id %></div> <!-- s_id -->
+            <div class="grid-item"><%= student.fname %> <%= student.lname %></div> <!-- fname lname -->
+            <div class="grid-item"><%= student.gender %></div> <!-- gender -->
+            <div class="grid-item"><%= student.email %></div> <!-- email -->
+            <div class="grid-item"><form action="/viewUser" method="post"><input type="number" name="s_id" value="<%= student.user_id %>" hidden><input type="submit" value="view"></form></div>
+            <div class="grid-item"><form action="/editUser" method="post"><input type="number" value="<%= student.user_id %>" name="s_id" hidden><input type="submit" value="edit"></form></div> <!-- contact -->
+            <div class="grid-item"><form action="/deleteUser" method="post"><input type="number" name="s_id" value="<%= student.user_id %>" hidden><input type="submit" value="delete"></form></div> <!-- city -->
+        <% }); %>
+        
+
+        <!-- Add more student records as needed -->
+    </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination">
+            <a href="/viewApplicants?page=1&sort=<%= sort %>&order=<%= order %>">&lt;&lt;</a>
+            <a href="/viewApplicants?page=<%=currentPage - 1%>&sort=<%= sort %>&order=<%= order %>">&lt;</a>
+            <span><%= currentPage %>/<%= totalPages %></span>
+            <% if(currentPage == totalPages){ %> 
+                <a href="/viewApplicants?page=<%= currentPage %>&sort=<%= sort %>&order=<%= order %>">&gt;</a>
+            <%} else{ %>
+                <a href="/viewApplicants?page=<%= currentPage + 1 %>&sort=<%= sort %>&order=<%= order %>">&gt</a>
+            <% } %>
+
+            <a href="/viewApplicants?page=<%= totalPages %>&sort=<%= sort %>&order=<%= order %>">&gt;&gt;</a>
+        </div>
+
+    </div>
+    <script src="/js/pagination.js"></script>
+</body>
+</html>

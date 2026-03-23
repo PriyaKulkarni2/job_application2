@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add techs known</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <form action="/addTechsKnown" method="post">
+        </fieldset>
+        &nbsp;
+        <fieldset>
+            <legend>Technologies you know</legend>
+            <table id="ttable"></table>
+        </fieldset>
+        <input type="number" id="len" name="len" hidden>
+        <input type="number" id="s_id" name="s_id" value="<%= s_id %>" hidden>
+        <input type="submit" value="next">
+        <input type="reset" value="reset">
+    </form>
+    <script src="/js/addTechs.js"></script>
+</body>
+</html>

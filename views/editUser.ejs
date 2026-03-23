@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit user</title>
+</head>
+<body>
+    <h1>edit job application</h1>
+    <a href="/editUser/basicInfo?s_id=<%= s_id %>">Basic Details</a><br><br>
+    <a href="/editUser/eduDetails?s_id=<%= s_id %>">Education Details</a><br><br>
+    <a href="/editUser/workExp?s_id=<%= s_id %>">Work Experience</a><br><br>
+    <a href="/editUser/langKnown?s_id=<%= s_id %>">Languages Known</a><br><br>
+    <a href="/editUser/techsKnown?s_id=<%= s_id %>">Technologies Known</a><br><br>
+    <a href="/editUser/preferences?s_id=<%= s_id %>">Preferences</a><br><br>
+
+    <% if(locals.errorMessage) {%>
+    <p style="color: red;" id="e-msg"><%= errorMessage %></p>
+    <% } %>
+</body>
+</html>

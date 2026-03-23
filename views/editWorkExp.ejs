@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit work experience</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <form action="/editUser/workExp" method="post" onsubmit="return validateWorkExp()" autocomplete="on">
+        <fieldset>
+        <legend>Work Experience</legend>
+        <!-- <i class="fa-solid fa-plus" id="wplus"></i>
+        <i class="fa-solid fa-minus" id="wminus"></i> -->
+        <p id="wplus">+</p>
+        <p id="wminus">-</p>
+        <br>
+        <table id="wetable">
+            <thead>
+                <tr>
+                    <th>Sr. no</th>
+                    <th>Company name</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Annual Package</th>
+                    <th>Reason to leave</th>
+                    <th>Ref contact no.</th>
+                    <th>Ref Ct.name</th>
+                </tr>
+            </thead>
+            <tbody id="webody">
+                <% for(let i=0; i<result.length; i++){ %>
+                    <tr>
+                        <td><%= i+1 %></td>
+                        <td><input type='text' name='company<%= i+1 %>' id='company<% i+1 %>' value="<%= result[i].company_name %>"></input></td>
+                        <td><input type='date' name='fdate<%= i+1 %>' id='fdate<%= i+1 %>' value="<%= result[i].fdate.toLocaleDateString('en-CA') %>"></input></td>
+                        <td><input type='date' name='tdate<%= i+1 %>' id='tdate<%= i+1 %>' value="<%= result[i].tdate.toLocaleDateString('en-CA') %>"></input></td>
+                        <td><input type='text' name='package<%= i+1 %>' id='package<%= i+1 %>' value="<%= result[i].package %>"></input></td>
+                        <td><textarea name='rol<%= i+1 %>' id='rol<%= i+1 %>' ><%= result[i].rol %></textarea></td>
+                        <td><input type='text' name='rc<%= i+1 %>' id='rc<%= i+1 %>' value="<%= result[i].ref_contact %>"></input></td>
+                        <td><input type='text' name='rcn<%= i+1 %>' id='rcn<%= i+1 %>' value="<%= result[i].ref_name %>"></input></td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </fieldset>
+    <br><br>
+    <input type="number" name="tlen" id="tlen" hidden>
+    <input type="=number" name="s_id" id="s_id" value="<%= s_id %>" hidden>
+    <input type="submit" value="edit">
+    
+    </form>
+    <script src="/js/editWork.js"></script>
+    <script src="/js/validations.js"></script>
+</body>
+</html>

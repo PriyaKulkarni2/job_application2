@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view user</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1 style="padding-top: 5%; padding-bottom: 2%;">Job Application</h1>
+    
+    <fieldset>
+        <legend>basic info</legend>
+        <br>
+        <div id="basicInfo">
+        <div id="firsthalf">
+            <label for="fname">First Name : </label>
+            <label ><%= users_info[0].fname %></label>
+            
+            <br>
+            <br>
+            <label for="lname">Last Name : </label>
+            <label ><%= users_info[0].lname %></label>
+            
+            <br>
+            <br>
+            <label for="designation">Designation : </label>
+            <label ><%= users_info[0].designation %></label>
+            
+            <br>
+            <br>
+            <label for="email">Email : </label>
+            <label ><%= users_info[0].email %></label>
+            
+            <br>
+            <br>
+            <label for="contact">Phone Number : </label>
+            <label ><%= users_info[0].contact %></label>
+            
+            <br>
+            <br>
+            <label for="gender">Gender : </label>
+            <label ><%= users_info[0].gender %></label>
+            
+            <br>
+            <br>
+            <label for="rstatus">Relationship Status : </label>
+            <label ><%= users_info[0].r_status %></label>
+           
+        </div>
+        <div id="secondhalf">
+            
+            <label for="address1">Address1 : </label>
+            <label ><%= users_info[0].address1 %></label>
+            
+            <br>
+            <br>
+            <label for="address2">Address2 : </label>
+            <label ><%= users_info[0].address2 %></label>
+            
+            <br>
+            <br>
+            <label for="city">City : </label>
+            <label><%= users_info[0].city %></label>
+            
+            <br>
+            <br>
+            <label for="state"> State : </label>
+            <label><%= users_info[0].state %></label>
+            
+            <br>
+            <br>
+            &nbsp;
+            <label for="zipcode">Zip Code : </label>
+            <label ><%= users_info[0].zipcode %></label>
+            
+            <br>
+            <br>
+            <label for="dob : ">Date of Birth : </label>
+            <label ><%= users_info[0].dob.toLocaleDateString("en-CA") %></label>
+            
+        </div>
+        </div>
+        
+    </fieldset>
+    <br><br>
+    <fieldset style="padding: 20px;">
+        <legend>Education Detail</legend>
+        <i class="fa-solid fa-plus" id="plus"></i>
+        <i class="fa-solid fa-minus" id="minus"></i>
+       
+        <table id="education">
+            <thead>
+                <tr>
+                <th> sr.no </th>
+                <th> course </th>
+                <th> passing year </th>
+                <th> uni/board </th>
+                <th> result </th>
+                </tr>
+            </thead>
+            <tbody id="eduBody">
+              
+                 <% for(let i=0; i< edu.length; i++){ %>
+                    <tr id="tr">
+                        <td><%= i + 1 %></td>
+                        <td><%= edu[i].course_name %></td>
+                        <td><%= edu[i].pyear %></td>
+                        <td><%= edu[i].uni_board %></td>
+                        <td><%= edu[i].result %></td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </fieldset>
+    <br>
+    <br>
+    <fieldset>
+        <legend>Work Experience</legend>
+        
+        <br>
+        <table id="wetable">
+            <thead>
+                <tr>
+                    <th>Sr. no</th>
+                    <th>Company name</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Annual Package</th>
+                    <th>Reason to leave</th>
+                    <th>Ref contact no.</th>
+                    <th>Ref Ct.name</th>
+                </tr>
+            </thead>
+            <tbody id="webody">
+            <% for(let i=0; i<work.length; i++){ %>
+                <tr>
+                    <td><%= i+1 %></td>
+                    <td><%= work[i].company_name %></td>
+                    <td><%= work[i].fdate.toLocaleDateString("en-CA") %></td>
+                    <td><%= work[i].tdate.toLocaleDateString("en-CA") %></td>
+                    <td><%= work[i].package %></td>
+                    <td><%= work[i].rol %></td>
+                    <td><%= work[i].ref_contact %></td>
+                    <td><%= work[i].ref_name %></td>
+                </tr>
+            <% } %>
+            </tbody>
+        </table>
+    </fieldset>
+    <br>
+    <br>
+    <div id="langTech">
+        <fieldset>
+        <legend>Language known</legend>
+        <table id="ltable">
+            <tr>
+                <th>langugae</th>
+                <th>read</th>
+                <th>write</th>
+                <th>speak</th>
+            </tr>
+        
+        <% for(let i=0; i<lang.length; i++){ %>
+            <tr>
+                <td><%= lang[i].l_name %></td>
+                <td>
+                <% if(lang[i].can_read == 1){ %>
+                    yes
+                <% } else{ %>
+                    no
+                <% } %>
+                </td>
+                <td>
+                <% if(lang[i].can_write == 1){ %>
+                    yes
+                <% } else{ %>
+                    no
+                <% } %>
+                </td>
+                <td>
+                <% if(lang[i].can_speak == 1){ %>
+                    yes
+                <% } else{ %>
+                    no
+                <% } %>
+                </td>
+            </tr>
+        <% } %>
+        </table>
+        
+        </fieldset>
+        &nbsp;
+        <fieldset>
+            <legend>Technologies you know</legend>
+            <table id="ttable">
+                <% for(let i=0; i<tech.length; i++){ %>
+                    <tr>
+                        <td><%= tech[i].tech_name %></td>
+                        <td> : </td>
+                        <td><%= tech[i].tk_level %></td>
+                    </tr>
+                <% } %>
+            </table>
+        </fieldset>
+    </div>
+    <br>
+    <br>
+    <fieldset>
+        <legend>Preferences</legend>
+        <div id="preferences">
+            <br>
+            <% if(locals.pref[0]){ %>
+            <div>
+                <br>
+                <label for="">location 1 : </label>
+                <label><%= pref[0].ploc1 %></label><br>
+                <label for="">location 2 : </label>
+                <label for=""><%= pref[0].ploc2 %></label><br>
+                <label for="">location 3 : </label>
+                <label for=""><%= pref[0].ploc3 %></label>
+                
+            </div>
+            <div>
+                <label>Notice Period : </label>
+                <label><%= pref[0].n_period %></label>
+                
+                <br><br>
+                <label for="ectc">Expected CTC : </label>
+                <label for=""><%= pref[0].e_ctc %></label>
+                
+                <br><br>
+                <label for="cctc">Current ctc : </label>
+                <label for=""><%= pref[0].c_ctc %></label>
+                
+            </div>
+            <div>
+                <label for="dev">Development : </label>
+                <label for=""><%= pref[0].development %></label>
+                
+            </div>
+        </div>
+        
+        <% } %>
+        <br>
+
+    </fieldset>
+    <br>
+    <br>
+    
+</body>
+</html>

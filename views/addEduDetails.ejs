@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add education details</title>
+     <link rel="stylesheet" href="/css/style.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+</head>
+<body>
+    <form action="/addUserEdu" method="post" onsubmit="return validateEduDetails()" autocomplete="on">
+        <fieldset>
+        <legend>Education Detail</legend>
+        
+        <!-- <i class="fa-solid fa-plus" id="plus"></i>
+        <i class="fa-solid fa-minus" id="minus"></i> -->
+        
+        <p id="plus">+</p>
+
+        <table id="education">
+            <thead>
+                <tr>
+                <th>sr.no</th>
+                <th>course</th>
+                <th>passing year</th>
+                <th>uni/board</th>
+                <th>result</th>
+                <th></th>
+                </tr>
+            </thead>
+            <tbody id="eduBody">
+            </tbody>
+        </table>
+    </fieldset>
+    <br>
+    <input type="number" name="id" id="id" value="<%= s_id %>" hidden>
+    <input type="number" name="lid" id="lid">
+    <input type="number" name="len" id="len" value="0" hidden>
+    <input type="submit"   value="Next">
+    <input type="reset" value="reset">
+</form>
+    
+    <script src="/js/addEdu.js"></script>
+    <script src="/js/validations.js"></script>
+    <script src="/index.js"></script>
+</body>
+</html>

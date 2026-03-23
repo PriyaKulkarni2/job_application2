@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>job application form</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <h1 style="padding-top: 5%; padding-bottom: 2%;">Job Application</h1>
+    <form action="/adduser" method="post" id="jobForm" autocomplete="on" onsubmit="return validateUserInfo()">
+    <fieldset>
+        <legend>basic info</legend>
+        <br>
+        <div id="basicInfo">
+        <div id="firsthalf">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname">
+            <!-- <span id="nameerror" class="error"></span> -->
+            <br>
+            <br>
+            <label for="lname">Last Name</label>
+            <input type="text" name="lname" id="lname"><br>
+            <span id="lnameerror"></span>
+            <br>
+            <br>
+            <label for="designation">Designation</label>
+            <input type="text" name="designation" id="designation">
+            <br>
+            <br>
+            <label for="email">Email</label>
+            <input type="text" name="email" id="email">
+            <br>
+            <br>
+            <label for="contact">Phone Number</label>
+            <input type="text" name="contact" id="contact">
+            <br>
+            <br>
+            <label for="gender">Gender</label>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+            <br>
+            <br>
+            <label for="rstatus">Relationship Status</label>
+            <select name="rstatus" id="rstatus">
+                <option value="single">Single</option>
+                <option value="married">Married</option>
+            </select>
+        </div>
+        <div id="secondhalf">
+            
+            <label for="address1">Address1</label>
+            <textarea name="address1" id="address1" rows="1" cols="40"></textarea>
+            <br>
+            <br>
+            <label for="address2">Address2</label>
+            <textarea name="address2" id="address2" rows="1" cols="40"></textarea>
+            <br>
+            <br>
+            <label for="city">City</label>
+            <input type="text" id="city" name="city">
+            <br>
+            <br>
+            <label for="state">State</label>
+            <select name="state" id="state">
+                <option value="gujarat">Gujarat</option>
+                <option value="UP">UP</option>
+                <option value="MP">MP</option>
+            </select>
+            <br>
+            <br>
+            &nbsp;
+            <label for="zipcode">Zip Code</label>
+            <input type="text" name="zipcode" id="zipcode" value="123123">
+            <br>
+            <br>
+            <label for="dob">Date of Birth</label>
+            <input type="date" name="dob" id="dob">
+        </div>
+        </div>
+        
+    </fieldset><br><br>
+    <% if(locals.errorMessage) {%>
+    <p style="color: red;" id="e-msg"><%= errorMessage %></p>
+    <% } %>
+    <p style="color: red;" id="err-msg"></p>
+    <br><br>
+    <!-- <fieldset>
+        <legend>Education Detail</legend>
+        <i class="fa-solid fa-plus" id="plus"></i>
+        <i class="fa-solid fa-minus" id="minus"></i>
+        <table id="education">
+            <thead>
+                <tr>
+                <th>sr.no</th>
+                <th>course</th>
+                <th>passing year</th>
+                <th>uni/board</th>
+                <th>result</th>
+                </tr>
+            </thead>
+            <tbody id="eduBody">
+
+            </tbody>
+        </table>
+    </fieldset>
+    <br>
+    <br>
+    <fieldset>
+        <legend>Work Experience</legend>
+        <i class="fa-solid fa-plus" id="wplus"></i>
+        <i class="fa-solid fa-minus" id="wminus"></i>
+        <br>
+        <table id="wetable">
+            <thead>
+                <tr>
+                    <th>Sr. no</th>
+                    <th>Company name</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Annual Package</th>
+                    <th>Reason to leave</th>
+                    <th>Ref contact no.</th>
+                    <th>Ref Ct.name</th>
+                </tr>
+            </thead>
+            <tbody id="webody">
+
+            </tbody>
+        </table>
+    </fieldset>
+    <br>
+    <br>
+    <div id="langTech">
+        <fieldset>
+        <legend>Language known</legend>
+        <table id="ltable">
+
+        </table>
+        
+        </fieldset>
+        &nbsp;
+        <fieldset>
+            <legend>Technologies you know</legend>
+            <table id="ttable"></table>
+        </fieldset>
+    </div>
+    <br>
+    <br>
+    <fieldset>
+        <legend>Preferences</legend>
+        <div id="preferences">
+            <div>
+                <label for="location">Prefered Location</label>
+                <select name="location" id="location" multiple>
+                    <option value="loc1">loc1</option>
+                    <option value="loc2">loc2</option>
+                    <option value="loc3">loc3</option>
+                </select>
+            </div>
+            <div>
+                <label for="nperiod">Notice Period</label>
+                <input type="text" name="nperiod" id="nperiod">
+                <br><br>
+                <label for="ectc">Expected CTC</label>
+                <input type="text" name="ectc" id="ectc">
+                <br><br>
+                <label for="cctc">Current ctc</label>
+                <input type="text" name="cctc" id="cctc">
+            </div>
+            <div>
+                <label for="dev">Development</label>
+                <select name="dev" id="dev">
+                    <option value="design">Design</option>
+                    <option value="marketing">Marketing</option>
+                </select>
+            </div>
+        </div>
+        
+        
+
+    </fieldset>
+    <br>
+    <br> -->
+    <input type="submit" value="next">
+    <input type="reset" value="reset">
+    </form>
+    <!-- <script src="/js/script.js"></script> -->
+    <script src="/js/validations.js"></script>
+</body>
+</html>

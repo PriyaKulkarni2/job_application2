@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit technologies known</title>
+</head>
+<body>
+    <form action="/editUser/techsKnown" method="post">
+        </fieldset>
+        &nbsp;
+        <fieldset>
+            <legend>Technologies you know</legend>
+            <table id="ttable">
+                <% for(let i=0; i<result.length; i++){ %>
+                    <tr>
+                        <td><label for=""><%= result[i].tech_name %></label></td>
+                        <td><input type='radio' name='<%= result[i].tech_name %>' id='<%= result[i].tech_name %>beg' value='beginer'></input><label for='<%= result[i].tech_name %>beg'>beginer</label></td>
+                        <td><input type='radio' name='<%= result[i].tech_name %>' id='<%= result[i].tech_name %>mid' value='intermediate'></input><label for='<%= result[i].tech_name %>mid'>Mideator</label></td>
+                        <td><input type='radio' name='<%= result[i].tech_name %>' id='<%= result[i].tech_name %>exp' value='expert'></input><label for='<%= result[i].tech_name %>exp'>expert</label></td>
+                    </tr>
+                <% } %>
+            </table>
+        </fieldset><br>
+        <input type="number" id="len" name="len" value="<%= result.length %>" hidden>
+        <input type="number" id="s_id" name="s_id" value="<%= s_id %>" hidden>
+        <input type="submit" value="Edit">
+        
+    </form>
+</body>
+</html>

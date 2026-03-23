@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit education details</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+</head>
+<body>
+    <form action="/editUser/eduDetails" method="post" onsubmit="return validateEduDetails()" autocomplete="on">
+        <fieldset>
+        <legend>Education Detail</legend>
+        
+        <!-- <i class="fa-solid fa-plus" id="plus"></i>
+        <i class="fa-solid fa-minus" id="minus"></i> -->
+        <p id="plus">+</p>
+        <p id="minus">-</p>
+        <table id="education">
+            <thead>
+                <tr>
+                <th>sr.no</th>
+                <th>course</th>
+                <th>passing year</th>
+                <th>uni/board</th>
+                <th>result</th>
+                </tr>
+            </thead>
+            <tbody id="eduBody">
+                <% for(let i=0; i<edu.length; i++){ %>
+                    <tr>
+                        <td><%= i +1 %></td>
+                        <td><input type='text' name='course<%= i+1  %>' id='course<%= i+1%>' value="<%= edu[i].course_name %>"></input></td>
+                        <td><input type='text' name='pyear<%= i+1%>' id='pyear<%= i+1 %>' value="<%= edu[i].pyear %>"></input></td>
+                        <td><input type='text' name='uniboard<%= i+1 %>' id='uniboard<%= i+1 %>' value="<%= edu[i].uni_board %>"></input></td>
+                        <td><input type='text' name='result<%= i+1 %>' id='result<%= i+1 %>' value="<%= edu[i].result %>"></input></td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </fieldset>
+    <br>
+    <input type="number" name="s_id" id="s_id" value="<%= s_id %>" hidden>
+    <input type="number" name="len" id="len" value="0" hidden>
+    <input type="submit"   value="Edit">
+    
+</form>
+<script src="/js/validations.js"></script>
+<script src="/js/editEdu.js"></script>
+</body>
+</html>

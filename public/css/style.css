@@ -1,0 +1,99 @@
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+
+body{
+    padding: 15px;
+}
+
+#basicInfo{
+    display: flex;
+    flex-direction: row;
+    padding: 15px;
+}
+
+#education{
+    /* border: 2px solid black; */
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+#education th{
+    border: 1px solid black;
+    border-collapse: collapse;
+    padding: 5px;
+}
+
+#tr{
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+
+#education td{
+    padding: 5px;
+    border: 1px solid black;
+    
+}
+
+#wetable{
+    margin: 15px;
+    border-collapse: collapse;
+}
+
+#wetable td,th{
+    border: 1px solid black;
+    padding: 5px;
+}
+
+#ltable{
+    
+    margin: 15px;
+    border-collapse: collapse;
+}
+
+#ltable td{
+    border: 1px solid black;
+    padding: 5px;
+}
+
+#ttable{
+    margin: 15px;
+    border-collapse: collapse;
+}
+
+#ttable td{
+   
+    padding: 5px;
+}
+
+.error{
+    color: red;
+}
+
+#langTech{
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+}
+
+#preferences{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 70vw;
+}
+
+/* home page */
+#home{
+    display: flex;
+    flex-direction: column;
+}
+
+#home a{
+    padding: 10px;
+    text-decoration: none;
+    /* background-color: steelblue;
+    border: 1px solid black; */
+}

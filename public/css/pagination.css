@@ -1,0 +1,193 @@
+#p-title{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+/* Basic styling for the page */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #333;
+}
+
+/* Style for the list of items */
+#item-list {
+  list-style-type: none;
+  padding: 0;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+#item-list li {
+  background-color: #fff;
+  padding: 15px;
+  margin: 5px 0;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+table th, table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #000000;
+}
+
+table th {
+  background-color: #000000;
+  color: white;
+}
+
+table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Pagination Styling */
+.pagination {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pagination a {
+  padding: 8px 15px;
+  background-color: #696969;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  margin: 0 5px;
+  transition: background-color 0.3s ease;
+}
+
+.pagination span {
+  padding: 8px 15px;
+  background-color: #696969;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  margin: 0 5px;
+  transition: background-color 0.3s ease;
+}
+
+.pagination a:hover {
+  background-color: #000000;
+}
+
+.pagination a.disabled {
+  background-color: #ddd;
+  cursor: not-allowed;
+}
+
+.pagination a.active {
+  background-color: #28a745;
+}
+
+.pagination a:first-child {
+  padding-left: 20px;
+}
+
+.pagination a:last-child {
+  padding-right: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #page {
+    width: 100%;
+    padding: 10px;
+  }
+
+  table th, table td {
+    padding: 8px;
+  }
+
+  .pagination a {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}
+
+
+ /* Container for the whole grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr); /* 5 columns, adjust as needed */
+            gap: 10px; /* Gap between items */
+            padding: 20px;
+        }
+
+        /* Style for each student record */
+        .grid-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #f9f9f9;
+            text-align: left;
+        }
+
+        /* Header row styles */
+        .header {
+            font-weight: bold;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        /* Hover effect for individual records */
+        .grid-item:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Basic container for the sort links */
+span {
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 10px;
+    color: #333; /* Dark gray color */
+}
+
+/* Styling the sort links */
+a {
+    font-size: 14px;
+    font-weight: normal;
+    color: #007bff; /* Blue color for links */
+    text-decoration: none; /* Remove underline */
+    margin: 0 10px; /* Add spacing between links */
+    /* padding: 5px 10px; */
+    border-radius: 5px; /* Rounded corners */
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition on hover */
+}
+
+/* Change the background color and text color when hovered */
+a:hover {
+    background-color: #007bff; /* Blue background on hover */
+    color: white; /* White text on hover */
+}
+
+/* Style for the active or currently selected sort link */
+a.active {
+    background-color: #ffcc00; /* Yellow background for active sort link */
+    color: white; /* White text for active link */
+}
+
+/* Optional: Styling for sorting links on smaller screens (responsive design) */
+@media (max-width: 768px) {
+    span {
+        font-size: 14px;
+    }
+    a {
+        font-size: 12px;
+        margin: 0 5px;
+        padding: 3px 6px;
+    }
+}   

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit languages known</title>
+</head>
+<body>
+    <form action="/editUser/langKnown" method="post">
+        <div id="langTech">
+        <fieldset>
+        <legend>Language known</legend>
+        <table id="ltable">
+            <% let count = 0 %>
+            <% for(let i=0; i<l.length; i++){ %>
+                <tr>
+                    <td><%= l[i].l_name %></td>
+                    <td><input type='checkbox' name="<%= i+1 %>read" id='<%= i+1 %>read'></input><label for='<%= i+1 %>read'>read</label></td>
+                    <td><input type='checkbox' name='<%= i+1 %>write' id='<%= i+1 %>write'></input><label for='<%= i+1 %>write'>write</label></td>
+                    <td><input type='checkbox' name='<%= i+1 %>speak' id='<%= i+1 %>speak' ></input><label for='<%= i+1 %>speak'>speak</label></td>
+                </tr>
+                <% count++; %>
+            <% } %>
+        </table>
+        
+        </fieldset>
+    </div><br><br>
+    <input type="number" name="s_id" value="<%= s_id %>" hidden>
+    <input type="len" name="len" id="len"  value="<%= count %>" hidden>
+    <input type="submit" value="Edit">
+    
+    </form>
+    <!-- <script src="/js/addLang.js"></script> -->
+    <script src="/js/validations.js"></script>
+</body>
+</html>

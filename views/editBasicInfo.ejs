@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit basic info</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <form action="/editUser/basicInfo" method="post" id="jobForm" autocomplete="on" onsubmit="return validateUserInfo()">
+    <fieldset>
+        <legend>basic info</legend>
+        <br>
+        <div id="basicInfo">
+        <div id="firsthalf">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" value="<%= users_info[0].fname %>">
+            <!-- <span id="nameerror" class="error"></span> -->
+            <br>
+            <br>
+            <label for="lname">Last Name</label>
+            <input type="text" name="lname" id="lname" value="<%= users_info[0].lname %>"><br>
+            <span id="lnameerror"></span>
+            <br>
+            <br>
+            <label for="designation">Designation</label>
+            <input type="text" name="designation" id="designation" value="<%= users_info[0].designation %>">
+            <br>
+            <br>
+            <label for="email">Email</label>
+            <input type="text" name="email" id="email" value="<%= users_info[0].email %>">
+            <br>
+            <br>
+            <label for="contact">Phone Number</label>
+            <input type="text" name="contact" id="contact" value="<%= users_info[0].contact %>">
+            <br>
+            <br>
+            <label for="gender">Gender</label>
+            <input type="radio" id="male" name="gender" value="male" <%= (users_info[0].gender == 'male') ? 'checked' : '' %>>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female" <%= (users_info[0].gender == 'female') ? 'checked' : '' %>>
+            <label for="female">Female</label>
+            <br>
+            <br>
+            <label for="rstatus">Relationship Status</label>
+            <select name="rstatus" id="rstatus" value="<%= users_info[0].r_status %>">
+                <option value="single">Single</option>
+                <option value="married">Married</option>
+            </select>
+        </div>
+        <div id="secondhalf">
+            
+            <label for="address1">Address1</label>
+            <textarea name="address1" id="address1" rows="1" cols="40"><%= users_info[0].address1 %></textarea>
+            <br>
+            <br>
+            <label for="address2">Address2</label>
+            <textarea name="address2" id="address2" rows="1" cols="40"><%= users_info[0].address2 %></textarea>
+            <br>
+            <br>
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" value="<%= users_info[0].city %>">
+            <br>
+            <br>
+            <label for="state">State</label>
+            <select name="state" id="state" value="<%= users_info[0].state %>">
+                <option value="gujarat">Gujarat</option>
+                <option value="UP">UP</option>
+                <option value="MP">MP</option>
+            </select>
+            <br>
+            <br>
+            &nbsp;
+            <label for="zipcode">Zip Code</label>
+            <input type="text" name="zipcode" id="zipcode" value="<%= users_info[0].zipcode %>">
+            <br>
+            <br>
+            <label for="dob">Date of Birth</label>
+            <input type="date" name="dob" id="dob" value="<%= users_info[0].dob %>">
+        </div>
+        </div>
+        
+    </fieldset>
+    <input type="number" name="s_id" value="<%= s_id %>" hidden>
+    <br><br>
+    <input type="submit" value="edit">
+    </form>
+    <script src="/js/validations.js"></script>
+</body>
+</html>

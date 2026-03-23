@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit preferences</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <form action="/editUser/preferences" method="post" onsubmit="return validatePreferences()">
+        <fieldset>
+        <legend>Preferences</legend>
+        <div id="preferences">
+            <div>
+                <label for="location">Prefered Location</label>
+                <select name="location" id="location" multiple limit="3">
+                    <option value="loc1">loc1</option>
+                    <option value="loc2">loc2</option>
+                    <option value="loc3">loc3</option>
+                    <option value="loc4">loc4</option>
+                    <option value="loc5">loc5</option>
+                    <option value="loc6">loc6</option>
+                </select>
+            </div>
+            <div>
+                <label for="nperiod">Notice Period</label>
+                <input type="text" name="nperiod" id="nperiod" value="<%=(locals.pref[0]) ? pref[0].n_period : '' %>">
+                <br><br>
+                <label for="ectc">Expected CTC</label>
+                <input type="text" name="ectc" id="ectc" value="<%=(locals.pref[0]) ? pref[0].e_ctc : '' %>">
+                <br><br>
+                <label for="cctc">Current ctc</label>
+                <input type="text" name="cctc" id="cctc" value="<%= (locals.pref[0]) ? pref[0].c_ctc : '' %>">
+            </div>
+            <div>
+                <label for="dev">Development</label>
+                <select name="dev" id="dev">
+                    <option value="design">Design</option>
+                    <option value="marketing">Marketing</option>
+                </select>
+            </div>
+        </div>
+        
+
+    </fieldset> <br>
+    <input type="number" value="<%= s_id %>" name="s_id" id="s_id" hidden>
+    <input type="submit" value="Edit">
+    
+    </form>
+
+    <!-- <script>
+        console.log("hello")
+        let pref =
+        console.log("in script",JSON.stringify(pref[0]));
+        document.getElementById("dev").value = pref[0].development;
+
+        const selectedCities = [pref[0].ploc1,pref[0].ploc2,pref[0].ploc3];
+
+        const loc = document.getElementById("location");
+        for(let option of select.options){
+            if(selectedCities.includes(option.value)){
+                option.selected = true;
+            }
+        }
+    </script> -->
+    <script src="/js/validations.js"></script>
+</body>
+</html>
